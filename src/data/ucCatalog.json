@@ -1,0 +1,764 @@
+[
+  {
+    "service_id": "kitchen-express-exterior",
+    "service_name": "Kitchen Surface & Exterior Degreasing",
+    "category": "Kitchen Cleaning",
+    "is_bundle": false,
+    "included_tasks": [
+      "Gas stove, burners & hob degreasing",
+      "Backsplash tiles & oil-stain scrubbing",
+      "Countertop, sink & tap descaling",
+      "Cabinet exterior wipe-down (doors & handles)",
+      "Kitchen floor scrubbing & mopping"
+    ],
+    "excluded_tasks": [
+      "Cabinet interiors (cabinets stay closed)",
+      "Chimney filter & motor degreasing",
+      "Fridge & microwave interior cleaning",
+      "Plumbing leak repair or tap replacement"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-chimney",
+        "name": "Chimney Deep Cleaning",
+        "covers_task": "Chimney filter & motor degreasing",
+        "linked_service_id": "chimney-deep-clean",
+        "note": "Adds baffle/mesh filter & suction hood degreasing"
+      },
+      {
+        "id": "addon-fridge",
+        "name": "Fridge & Microwave Interior",
+        "covers_task": "Fridge & microwave interior cleaning",
+        "note": "Wipes shelves, door gaskets & microwave cavity"
+      }
+    ],
+    "prep_required": "Clear countertop & sink utensils only (~5 mins); cabinets stay closed.",
+    "prep_minutes": 5,
+    "drying_or_usability_window": "Ready for cooking ~30 mins after wipe-down; floor dries in 15 mins.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Fixed upfront rate for standard kitchen size; add-ons shown separately before checkout.",
+    "estimated_duration": "1 hr 30 mins – 2 hrs",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["chimney-deep-clean", "pest-control-general"],
+    "trust_note": "Verified UC cleaning crew with food-safe degreasers and standardized scrubbing pads.",
+    "starter_doubts": [
+      {
+        "question": "Do I need to empty my kitchen cabinets?",
+        "answer": "No. This exterior-focused package cleans cabinet doors and handles while your cabinets stay closed. Just clear the countertop and sink (~5 mins)."
+      },
+      {
+        "question": "Will sticky oil on wall tiles come off?",
+        "answer": "Yes, UC partners use heavy-duty alkaline degreasers and non-scratch scrubbers on backsplash tiles and around the hob. Very old baked-in grout stains may lighten significantly rather than vanish completely."
+      },
+      {
+        "question": "Does this include chimney filter cleaning?",
+        "answer": "No, chimney degreasing is a separate add-on or appliance service. You can tap '+ Add Chimney Deep Cleaning' above to include it in your plan."
+      }
+    ]
+  },
+  {
+    "service_id": "kitchen-deep-clean",
+    "service_name": "Complete Kitchen Deep Cleaning (With Cabinets)",
+    "category": "Kitchen Cleaning",
+    "is_bundle": false,
+    "included_tasks": [
+      "Cabinet interiors & shelf sanitization",
+      "Gas stove, burners & backsplash degreasing",
+      "Countertop, sink & exhaust fan cleaning",
+      "Wall tiles, switches & floor scrubbing"
+    ],
+    "excluded_tasks": [
+      "Chimney internal motor & ducting",
+      "Utensil washing or organizing",
+      "Plumbing or electrical fixture repair"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-chimney",
+        "name": "Chimney Deep Cleaning",
+        "covers_task": "Chimney internal motor & ducting",
+        "linked_service_id": "chimney-deep-clean",
+        "note": "Covers mesh/baffle filter & hood degreasing"
+      }
+    ],
+    "prep_required": "Empty all kitchen cabinets & clear countertop (~25 mins) before arrival.",
+    "prep_minutes": 25,
+    "drying_or_usability_window": "Cabinet interiors dry in ~45 mins before restocking jars.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Fixed upfront rate based on kitchen size (occupied vs. empty).",
+    "estimated_duration": "2 hrs 30 mins – 3 hrs",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["chimney-deep-clean", "pest-control-general"],
+    "trust_note": "Verified UC deep-cleaning specialists with safe, non-corrosive cabinet sanitizers.",
+    "starter_doubts": [
+      {
+        "question": "Do I have to empty every cabinet beforehand?",
+        "answer": "Yes, UC partners cannot handle or move personal crockery and spice jars for safety reasons. Emptying shelves takes ~25 mins; if you want to skip that, switch to 'Skip Cabinet Interiors'."
+      },
+      {
+        "question": "Is the exhaust fan included?",
+        "answer": "Yes, accessible kitchen exhaust fan blades and outer frame are degreased. Built-in electric chimneys require the Chimney Deep Cleaning add-on."
+      },
+      {
+        "question": "Do I need to provide a ladder or bucket?",
+        "answer": "Partners carry their own cleaning solutions, microfiber cloths, and scrubbers. Having a sturdy household stool or step-ladder ready helps for loft cabinets."
+      }
+    ]
+  },
+  {
+    "service_id": "kitchen-chimney-bundle",
+    "service_name": "Kitchen + Chimney Deep Clean Bundle",
+    "category": "Kitchen Cleaning",
+    "is_bundle": true,
+    "included_tasks": [
+      "Gas stove, backsplash tiles & hob degreasing",
+      "Chimney baffle/mesh filter & hood degreasing",
+      "Countertop, sink & cabinet exterior wipe-down",
+      "Kitchen floor scrubbing"
+    ],
+    "excluded_tasks": [
+      "Cabinet interiors (unless Full Kitchen selected)",
+      "Chimney PCB / motor electrical repair",
+      "External duct pipe replacement"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-cabinets",
+        "name": "Include Cabinet Interiors",
+        "covers_task": "Cabinet interiors (unless Full Kitchen selected)",
+        "linked_service_id": "kitchen-deep-clean",
+        "note": "Requires emptying shelves (~25 mins prep)"
+      }
+    ],
+    "prep_required": "Clear countertop & keep chimney switched off to cool (~5 mins); cabinets stay closed.",
+    "prep_minutes": 5,
+    "drying_or_usability_window": "Chimney filters air-dry in ~45 mins; stove usable in ~30 mins.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Combined fixed upfront rate covering both kitchen surfaces and chimney degreasing.",
+    "estimated_duration": "2 hrs – 2 hrs 30 mins",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["pest-control-general", "plumber-visit"],
+    "trust_note": "Trained UC kitchen & chimney specialists using non-caustic grease solvents.",
+    "starter_doubts": [
+      {
+        "question": "Will they dismantle the chimney filters?",
+        "answer": "Yes, standard mesh and baffle filters are safely removed, soaked in degreaser, scrubbed, and reinstalled. Filterless auto-clean chimneys receive oil-collector and hood cleaning."
+      },
+      {
+        "question": "What if my chimney motor isn't turning on?",
+        "answer": "This bundle covers cleaning only, not electrical repair. If the motor or PCB has a fault, book an Appliance Repair check-up instead."
+      },
+      {
+        "question": "Can I keep my cabinets closed during this bundle?",
+        "answer": "Yes! By default this bundle cleans cabinet exteriors while keeping interiors closed, saving you ~25 mins of prep."
+      }
+    ]
+  },
+  {
+    "service_id": "bathroom-deep-clean",
+    "service_name": "Bathroom Deep Cleaning (Hard-Water & Stain Care)",
+    "category": "Bathroom Cleaning",
+    "is_bundle": false,
+    "included_tasks": [
+      "Yellow hard-water & limescale stain removal",
+      "Wall tiles, floor & grout scrubbing",
+      "WC pot, seat, basin & mirror sanitization",
+      "Taps, showerheads & exhaust fan descaling"
+    ],
+    "excluded_tasks": [
+      "Leaking tap, flush or pipe repair",
+      "Broken tile grouting or waterproofing",
+      "Ceiling paint / damp seepage repair"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-plumber-tap",
+        "name": "Plumber Visit (Tap / Leak Fix)",
+        "covers_task": "Leaking tap, flush or pipe repair",
+        "linked_service_id": "plumber-visit",
+        "note": "Separate UC Plumber specialist; book before cleaning"
+      }
+    ],
+    "prep_required": "Remove toiletries, buckets & towels from floor/ledges (~5 mins).",
+    "prep_minutes": 5,
+    "drying_or_usability_window": "Usable after ~30–45 mins once floor dries and chemical fumes vent.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Fixed upfront rate per bathroom; no hidden chemical charges.",
+    "estimated_duration": "1 hr – 1 hr 30 mins per bathroom",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["plumber-visit", "kitchen-express-exterior"],
+    "trust_note": "Verified UC hygiene partners equipped with tile-safe descalers and steam/scrub tools.",
+    "starter_doubts": [
+      {
+        "question": "Will old yellow hard-water stains fully go?",
+        "answer": "Fresh to moderate limescale and yellow hard-water stains on ceramic tiles and chrome taps are removed effectively. Years-old etched stains on porous stone or damaged enamel fade noticeably but may not disappear 100%."
+      },
+      {
+        "question": "Can the cleaner fix a dripping tap too?",
+        "answer": "No, cleaning partners do not carry plumbing tools or washers. Book a Plumber visit first so the leak is fixed before the bathroom is deep-cleaned."
+      },
+      {
+        "question": "Are harsh acids used on marble or granite?",
+        "answer": "UC partners avoid harsh acid on natural stone like marble to prevent etching. Let the partner know if your bathroom has marble flooring upon arrival."
+      }
+    ]
+  },
+  {
+    "service_id": "ac-foam-jet",
+    "service_name": "AC Foam-Jet Service (Split / Window)",
+    "category": "AC Service & Repair",
+    "is_bundle": false,
+    "included_tasks": [
+      "Indoor cooling coil & blower foam-jet wash",
+      "Filter, drain tray & outer casing cleaning",
+      "Outdoor unit high-pressure water jet wash",
+      "Airflow & temperature drop check"
+    ],
+    "excluded_tasks": [
+      "Gas refilling or leak detection",
+      "PCB, capacitor or compressor repair",
+      "Cleaning ceiling fans or room walls"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-ac-repair",
+        "name": "AC Repair / Gas Check-up",
+        "covers_task": "Gas refilling or leak detection",
+        "linked_service_id": "ac-repair-checkup",
+        "note": "Switches to diagnostic check-up if AC blows warm air"
+      },
+      {
+        "id": "addon-fan-clean",
+        "name": "Electrician / Fan Maintenance",
+        "covers_task": "Cleaning ceiling fans or room walls",
+        "linked_service_id": "electrician-visit",
+        "note": "Note: UC Electricians repair/install fans; routine dusting is in Full-Home Cleaning"
+      }
+    ],
+    "prep_required": "Clear area directly below AC (~3 mins) & keep a bucket + water tap accessible.",
+    "prep_minutes": 3,
+    "drying_or_usability_window": "AC can be switched on ~20–30 mins after service.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Fixed upfront rate per AC unit (Split or Window).",
+    "estimated_duration": "45 mins – 1 hr per AC",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["electrician-visit", "full-home-deep-clean"],
+    "trust_note": "UC-certified HVAC technicians using waterproof AC jackets to protect walls.",
+    "starter_doubts": [
+      {
+        "question": "Do I need to provide a ladder?",
+        "answer": "Technicians usually carry compact ladders, or may use a sturdy household step-ladder if the AC is mounted very high. Confirm if your ceiling exceeds 10 feet."
+      },
+      {
+        "question": "What if my AC still doesn't cool after foam-jet cleaning?",
+        "answer": "If the AC is blowing warm air even with clean filters, it likely needs gas pressure or capacitor testing. Choose 'AC Repair Check-up' instead of standard Foam-Jet Service."
+      },
+      {
+        "question": "Will water splash on my wall or bed?",
+        "answer": "No, UC technicians fit a waterproof spill-guard jacket around the indoor unit to channel dirty water directly into a bucket."
+      }
+    ]
+  },
+  {
+    "service_id": "ac-repair-checkup",
+    "service_name": "AC Not Cooling / Repair Check-up",
+    "category": "AC Service & Repair",
+    "is_bundle": false,
+    "included_tasks": [
+      "Full cooling & compressor load diagnosis",
+      "Gas pressure & leak inspection",
+      "Thermostat, capacitor & PCB fault check",
+      "On-site standardized repair quote"
+    ],
+    "excluded_tasks": [
+      "Foam-jet deep coil washing",
+      "Spare parts & gas refill cost (quoted after check)",
+      "Ceiling fan cleaning or electrical wiring"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-foam-jet",
+        "name": "Foam-Jet Service",
+        "covers_task": "Foam-jet deep coil washing",
+        "linked_service_id": "ac-foam-jet",
+        "note": "Recommended if coils are heavily clogged with dust"
+      }
+    ],
+    "prep_required": "Ensure access to both indoor & outdoor AC units (~3 mins).",
+    "prep_minutes": 3,
+    "drying_or_usability_window": "Immediate usability after repair; ~30 mins if gas brazing is done.",
+    "fee_model": "Inspection Fee + On-Site Rate Card",
+    "fee_detail": "Inspection fee covers diagnosis and is adjusted in the final bill if you proceed with repair on UC's standardized rate card.",
+    "estimated_duration": "45 mins – 1 hr 15 mins",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["ac-foam-jet", "electrician-visit"],
+    "trust_note": "Background-verified UC technicians with transparent rate-card spare parts & warranty.",
+    "starter_doubts": [
+      {
+        "question": "Is the visit/inspection fee adjusted if I repair?",
+        "answer": "Yes. When you approve the repair from UC's standardized on-site rate card, the inspection fee is adjusted into the final repair total."
+      },
+      {
+        "question": "How do I know if I need Foam-Jet or Repair Check-up?",
+        "answer": "If airflow is weak and dusty, Foam-Jet Service usually restores cooling. If airflow is normal but air isn't cold at all, book Repair Check-up for gas/capacitor diagnosis."
+      },
+      {
+        "question": "Does the technician bring spare gas and parts?",
+        "answer": "Technicians carry common capacitors, sensors, and standard refrigerant cylinders; specialized inverter PCBs may require a follow-up visit."
+      }
+    ]
+  },
+  {
+    "service_id": "chimney-deep-clean",
+    "service_name": "Chimney Deep Cleaning",
+    "category": "Appliance Repair",
+    "is_bundle": false,
+    "included_tasks": [
+      "Baffle / mesh filter soaking & degreasing",
+      "Suction hood, oil collector & glass wipe-down",
+      "Accessible fan-blade grease removal"
+    ],
+    "excluded_tasks": [
+      "Kitchen stove, tiles & countertop cleaning",
+      "Chimney motor or PCB electrical repair",
+      "External duct pipe replacement"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-kitchen-ext",
+        "name": "Kitchen Surface Degreasing",
+        "covers_task": "Kitchen stove, tiles & countertop cleaning",
+        "linked_service_id": "kitchen-express-exterior",
+        "note": "Upgrade to Kitchen + Chimney Bundle"
+      }
+    ],
+    "prep_required": "Keep stove clear & chimney switched off for 15 mins (~2 mins prep).",
+    "prep_minutes": 2,
+    "drying_or_usability_window": "Filters dry & ready to use in ~45 mins.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Fixed upfront rate per chimney (standard or auto-clean).",
+    "estimated_duration": "1 hr – 1 hr 15 mins",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["kitchen-express-exterior", "kitchen-chimney-bundle"],
+    "trust_note": "UC appliance-care technicians trained on wall-mounted and island chimneys.",
+    "starter_doubts": [
+      {
+        "question": "Does it cover auto-clean chimneys too?",
+        "answer": "Yes, UC technicians clean the oil collector tray, outer hood, glass panel, and accessible suction area on auto-clean models."
+      },
+      {
+        "question": "Will grease drip onto my gas stove?",
+        "answer": "Technicians cover the stove area with a protective sheet or cloth before removing and scrubbing the filters."
+      },
+      {
+        "question": "What if my chimney suction is still weak?",
+        "answer": "If cleaning doesn't restore suction, the internal blower motor or ducting may need an Appliance Repair check-up."
+      }
+    ]
+  },
+  {
+    "service_id": "washing-machine-repair",
+    "service_name": "Washing Machine Check-up & Repair",
+    "category": "Appliance Repair",
+    "is_bundle": false,
+    "included_tasks": [
+      "Spin, drain, water inlet & drum fault diagnosis",
+      "Error code & PCB / sensor testing",
+      "Standardized spare-part quote on-site"
+    ],
+    "excluded_tasks": [
+      "Full tub/drum jet descaling wash",
+      "Plumbing wall-tap replacement",
+      "Spare part costs (quoted via rate card)"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-plumber-wm",
+        "name": "Plumber Visit (Inlet Tap)",
+        "covers_task": "Plumbing wall-tap replacement",
+        "linked_service_id": "plumber-visit",
+        "note": "Needed if wall angle-valve or drain pipe is broken"
+      }
+    ],
+    "prep_required": "Empty clothes from drum & ensure water/power supply (~3 mins).",
+    "prep_minutes": 3,
+    "drying_or_usability_window": "Ready for wash immediately after repair.",
+    "fee_model": "Inspection Fee + On-Site Rate Card",
+    "fee_detail": "Inspection fee is adjusted in the final bill if you approve the repair.",
+    "estimated_duration": "45 mins – 1 hr 15 mins",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["plumber-visit", "fridge-repair"],
+    "trust_note": "Verified UC appliance technicians with up to 180-day warranty on replaced parts.",
+    "starter_doubts": [
+      {
+        "question": "Do you repair both front-load and top-load machines?",
+        "answer": "Yes, UC technicians service semi-automatic, top-load, and front-load washing machines across major brands."
+      },
+      {
+        "question": "Is the inspection fee waived if I go ahead with repair?",
+        "answer": "Yes, the check-up fee is adjusted against the final repair bill when you approve the on-site rate card quote."
+      },
+      {
+        "question": "Can I book this just for smelly drum cleaning?",
+        "answer": "For odor or lint buildup without a breakdown, choose 'Washing Machine Jet Service' instead of a repair check-up."
+      }
+    ]
+  },
+  {
+    "service_id": "fridge-repair",
+    "service_name": "Refrigerator Check-up & Repair",
+    "category": "Appliance Repair",
+    "is_bundle": false,
+    "included_tasks": [
+      "Cooling, thermostat & compressor check",
+      "Door gasket, defrost & relay inspection",
+      "On-site standardized repair quote"
+    ],
+    "excluded_tasks": [
+      "Interior shelf/drawer deep cleaning",
+      "Spare parts & gas refill (rate card)"
+    ],
+    "add_on_options": [],
+    "prep_required": "Clear items near faulty section if defrosting is needed (~5 mins).",
+    "prep_minutes": 5,
+    "drying_or_usability_window": "Cooling stabilizes in ~2–3 hrs after gas/compressor work.",
+    "fee_model": "Inspection Fee + On-Site Rate Card",
+    "fee_detail": "Inspection fee covers full diagnosis and is adjusted upon repair approval.",
+    "estimated_duration": "45 mins – 1 hr",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["washing-machine-repair", "kitchen-express-exterior"],
+    "trust_note": "UC-trained technicians for single-door, double-door, and side-by-side fridges.",
+    "starter_doubts": [
+      {
+        "question": "My freezer works but the lower fridge isn't cooling—is that covered?",
+        "answer": "Yes, technicians check the damper, defrost heater, fan motor, and thermostat to diagnose uneven cooling."
+      },
+      {
+        "question": "Do I need to empty the whole fridge?",
+        "answer": "Only if ice buildup blocks the back panel or if gas charging is required; otherwise just clear the affected shelf."
+      },
+      {
+        "question": "Is there a warranty on replaced parts?",
+        "answer": "Yes, repairs done via UC's on-site rate card carry standard UC service warranty on replaced parts."
+      }
+    ]
+  },
+  {
+    "service_id": "sofa-mattress-clean",
+    "service_name": "Sofa & Mattress Shampoo Cleaning",
+    "category": "Sofa/Mattress Cleaning",
+    "is_bundle": false,
+    "included_tasks": [
+      "High-power dry vacuuming (dust & mites)",
+      "Fabric foam shampooing & stain treatment",
+      "Wet vacuum extraction of dirty moisture"
+    ],
+    "excluded_tasks": [
+      "Old ink, dye or bleach discoloration",
+      "Leather sofa conditioning (separate option)",
+      "Curtain or carpet cleaning (add-on)"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-carpet",
+        "name": "Carpet Shampooing",
+        "covers_task": "Curtain or carpet cleaning (add-on)",
+        "note": "Adds wet-extraction shampooing for living room rugs"
+      }
+    ],
+    "prep_required": "Remove cushions, throws & bedsheets (~5 mins) and keep a plug point free.",
+    "prep_minutes": 5,
+    "drying_or_usability_window": "Takes 4–5 hrs under fan/ventilation to dry completely.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Fixed upfront rate per sofa seat or mattress size.",
+    "estimated_duration": "45 mins – 1 hr 30 mins",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["full-home-deep-clean", "pest-control-general"],
+    "trust_note": "UC upholstery specialists using fabric-safe, low-moisture extraction machines.",
+    "starter_doubts": [
+      {
+        "question": "How long does the sofa take to dry?",
+        "answer": "Wet vacuum extraction removes most moisture, but fabric typically takes 4–5 hours under a ceiling fan to dry completely."
+      },
+      {
+        "question": "Will pet stains and food spills come out?",
+        "answer": "Fresh food, tea, and pet stains respond well to enzyme foam shampooing. Permanent ink, hair dye, or bleach marks cannot be reversed."
+      },
+      {
+        "question": "Is it safe for velvet or suede sofas?",
+        "answer": "Yes, technicians use dry-foam or low-moisture methods for delicate fabrics—mention your fabric type before shampooing starts."
+      }
+    ]
+  },
+  {
+    "service_id": "full-home-deep-clean",
+    "service_name": "Full-Home Deep Cleaning",
+    "category": "Full-Home Deep Cleaning",
+    "is_bundle": true,
+    "included_tasks": [
+      "All rooms: floor scrubbing, ceiling fans & cobwebs",
+      "Bathroom(s) & kitchen deep sanitization",
+      "Windows, grills, doors & switchboards",
+      "Balcony & utility area scrubbing"
+    ],
+    "excluded_tasks": [
+      "Sofa/mattress wet shampooing (add-on)",
+      "Inside occupied wardrobes/cabinets",
+      "Plumbing, electrical or paint touch-ups"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-sofa-fh",
+        "name": "Sofa Shampooing",
+        "covers_task": "Sofa/mattress wet shampooing (add-on)",
+        "linked_service_id": "sofa-mattress-clean",
+        "note": "Adds wet-extraction cleaning for living room sofa"
+      }
+    ],
+    "prep_required": "Declutter floors & lock valuables/cupboards (~15 mins).",
+    "prep_minutes": 15,
+    "drying_or_usability_window": "Rooms usable in ~45 mins; bathrooms & floors dry in 30–45 mins.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Fixed upfront rate by BHK size and furnished vs. unfurnished status.",
+    "estimated_duration": "4 hrs – 7 hrs (2–4 partner crew)",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["sofa-mattress-clean", "pest-control-general"],
+    "trust_note": "Multi-person UC crew with floor-scrubbing machines, vacuum & standardized checklist.",
+    "starter_doubts": [
+      {
+        "question": "Are ceiling fans and windows included?",
+        "answer": "Yes! Full-Home Deep Cleaning includes dry dusting and wiping of ceiling fans, windowpanes, channels, and grills."
+      },
+      {
+        "question": "Do they clean inside my wardrobe?",
+        "answer": "For furnished homes, only empty shelves are wiped. Occupied wardrobes stay closed unless emptied beforehand."
+      },
+      {
+        "question": "How many cleaners will arrive?",
+        "answer": "Depending on your BHK size, a team of 2 to 4 UC partners arrives with machines and supplies."
+      }
+    ]
+  },
+  {
+    "service_id": "pest-control-general",
+    "service_name": "Cockroach, Ant & General Pest Control",
+    "category": "Pest Control",
+    "is_bundle": false,
+    "included_tasks": [
+      "Odorless gel baiting in kitchen hinges & corners",
+      "Residual spray in bathrooms, drains & balconies",
+      "Crack & crevice inspection"
+    ],
+    "excluded_tasks": [
+      "Termite drilling or bedbug treatment (separate)",
+      "Deep kitchen grease cleaning (do cleaning first)"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-kitchen-before",
+        "name": "Kitchen Cleaning (Do Before Pest Control)",
+        "covers_task": "Deep kitchen grease cleaning (do cleaning first)",
+        "linked_service_id": "kitchen-express-exterior",
+        "note": "Always clean before pest gel so bait isn't wiped away"
+      }
+    ],
+    "prep_required": "Cover open food & clear under-sink area (~5 mins); no need to empty kitchen.",
+    "prep_minutes": 5,
+    "drying_or_usability_window": "Odorless gel is safe immediately; spray zones dry in ~30 mins.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Fixed upfront rate by BHK size; includes follow-up warranty window.",
+    "estimated_duration": "30 mins – 45 mins",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["kitchen-express-exterior", "bathroom-deep-clean"],
+    "trust_note": "UC-certified pest technicians using government-approved, low-odor formulations.",
+    "starter_doubts": [
+      {
+        "question": "Should I do kitchen cleaning before or after pest control?",
+        "answer": "Always complete Kitchen Cleaning FIRST. If you clean after pest control, scrubbing will wash away the cockroach gel bait."
+      },
+      {
+        "question": "Do we need to leave the house?",
+        "answer": "No, standard cockroach & ant gel + targeted spray is low-odor and does not require vacating the home."
+      },
+      {
+        "question": "Is it safe for pets and kids?",
+        "answer": "Gel is applied inside hinges and hidden crevices. Keep kids and pets away from freshly sprayed floor edges for ~30 mins until dry."
+      }
+    ]
+  },
+  {
+    "service_id": "electrician-visit",
+    "service_name": "Electrician Service & Repair",
+    "category": "Electrician",
+    "is_bundle": false,
+    "included_tasks": [
+      "Ceiling fan installation, regulator & noise fix",
+      "Switchboard, socket, MCB & light fixture repair",
+      "Short-circuit & wiring fault diagnosis"
+    ],
+    "excluded_tasks": [
+      "Dusting or deep cleaning ceiling fans",
+      "AC internal gas/compressor repair",
+      "New heavy-duty wiring / wall chasing (rate card)"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-fan-dust",
+        "name": "Full-Home Cleaning (For Fan Dusting)",
+        "covers_task": "Dusting or deep cleaning ceiling fans",
+        "linked_service_id": "full-home-deep-clean",
+        "note": "Routine fan dusting is part of Home Cleaning, not Electrician scope"
+      }
+    ],
+    "prep_required": "Clear space under fan/switchboard (~2 mins); locate main MCB box.",
+    "prep_minutes": 2,
+    "drying_or_usability_window": "Immediately usable once power is restored.",
+    "fee_model": "Inspection Fee + On-Site Rate Card",
+    "fee_detail": "Standardized per-item rate card (or inspection fee adjusted on repair).",
+    "estimated_duration": "30 mins – 1 hr",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["ac-foam-jet", "plumber-visit"],
+    "trust_note": "Licensed, safety-gear-equipped UC electricians with transparent spare-part pricing.",
+    "starter_doubts": [
+      {
+        "question": "Will the electrician clean my dusty ceiling fans?",
+        "answer": "Electricians install, balance, or replace capacitors on fans—they do not perform routine dust cleaning. For fan dusting, book Full-Home Deep Cleaning."
+      },
+      {
+        "question": "Do I need to buy switches or regulators beforehand?",
+        "answer": "You can keep your preferred brand ready, or the electrician can supply standard spares from UC's on-site rate card."
+      },
+      {
+        "question": "Is the visit fee adjusted if I get a repair done?",
+        "answer": "Yes, when you proceed with a rate-card repair during the visit, the inspection charge is adjusted into the bill."
+      }
+    ]
+  },
+  {
+    "service_id": "plumber-visit",
+    "service_name": "Plumber Service & Repair",
+    "category": "Plumber",
+    "is_bundle": false,
+    "included_tasks": [
+      "Leaking tap, mixer, angle-valve & spindle repair",
+      "Flush tank, jet spray & sink drain blockage",
+      "Pipe joint sealing & fixture installation"
+    ],
+    "excluded_tasks": [
+      "Bathroom tile & hard-water stain cleaning",
+      "Concealed wall-breaking seepage (inspection only)",
+      "Cost of new taps/mixers (rate card or customer-supplied)"
+    ],
+    "add_on_options": [
+      {
+        "id": "addon-bath-clean",
+        "name": "Bathroom Deep Cleaning (After Repair)",
+        "covers_task": "Bathroom tile & hard-water stain cleaning",
+        "linked_service_id": "bathroom-deep-clean",
+        "note": "Book Plumber first, then Bathroom Cleaning"
+      }
+    ],
+    "prep_required": "Clear under-sink items & locate bathroom shut-off valve (~3 mins).",
+    "prep_minutes": 3,
+    "drying_or_usability_window": "Taps usable immediately; silicone sealant takes ~2 hrs to cure.",
+    "fee_model": "Inspection Fee + On-Site Rate Card",
+    "fee_detail": "Inspection/visitation fee + standardized per-task rate card; adjusted if repaired.",
+    "estimated_duration": "30 mins – 1 hr",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["bathroom-deep-clean", "washing-machine-repair"],
+    "trust_note": "Verified UC plumbers carrying standard washers, spindles, and pressure tools.",
+    "starter_doubts": [
+      {
+        "question": "Should I book the Plumber before Bathroom Cleaning?",
+        "answer": "Yes! Fixing a leaking tap or replacing a spindle can leave water/silicone residue. Always book the Plumber first, then Bathroom Deep Cleaning."
+      },
+      {
+        "question": "What if a whole tap needs replacement?",
+        "answer": "The plumber can install a tap you already bought or provide a standard replacement from UC's on-site rate card."
+      },
+      {
+        "question": "Is the inspection fee adjusted if I repair?",
+        "answer": "Yes, if you approve the on-site repair quote, the inspection fee is adjusted into your final bill."
+      }
+    ]
+  },
+  {
+    "service_id": "carpenter-visit",
+    "service_name": "Carpenter Service & Repair",
+    "category": "Carpenter",
+    "is_bundle": false,
+    "included_tasks": [
+      "Cupboard hinges, channels & door alignment",
+      "Lock, latch, handle & stopper installation",
+      "Curtain rod, shelf & wall-mount drilling"
+    ],
+    "excluded_tasks": [
+      "Full custom modular furniture making",
+      "Wood polishing / painting",
+      "Hardware/hinges cost (rate card or customer-supplied)"
+    ],
+    "add_on_options": [],
+    "prep_required": "Clear items from the cupboard door/drawer being repaired (~5 mins).",
+    "prep_minutes": 5,
+    "drying_or_usability_window": "Doors & hinges usable immediately; adhesive cures in ~4 hrs.",
+    "fee_model": "Inspection Fee + On-Site Rate Card",
+    "fee_detail": "Inspection fee + per-job rate card; adjusted if repair is approved.",
+    "estimated_duration": "45 mins – 1 hr 30 mins",
+    "public_rating_tier": "4.8★ Rated Core Category",
+    "commonly_paired_services": ["electrician-visit", "full-home-deep-clean"],
+    "trust_note": "Skilled UC carpenters with power drills, levelers, and standard fittings.",
+    "starter_doubts": [
+      {
+        "question": "Do they bring hinges and drawer channels?",
+        "answer": "Carpenters carry common hydraulic hinges and screws, or can install fittings you have already purchased."
+      },
+      {
+        "question": "Can they drill into bathroom tiles for towel rods?",
+        "answer": "Yes, UC carpenters use tile-safe drill bits to mount bathroom accessories without cracking tiles."
+      },
+      {
+        "question": "Will they clean up sawdust?",
+        "answer": "Partners sweep up major drilling dust around the work spot, though fine dust may need a quick wipe."
+      }
+    ]
+  },
+  {
+    "service_id": "salon-spa-home",
+    "service_name": "Salon & Spa at Home",
+    "category": "Salon/Spa",
+    "is_bundle": false,
+    "included_tasks": [
+      "Haircut, blow-dry, waxing, threading or facial",
+      "Manicure, pedicure & relaxing massage",
+      "Single-use disposable kits & sanitization"
+    ],
+    "excluded_tasks": [
+      "Hair chemical straightening / permanent coloring (varies)",
+      "Bridal makeup (separate specialist package)"
+    ],
+    "add_on_options": [],
+    "prep_required": "Keep a chair/bed space clear & 1 bucket of warm water ready (~3 mins).",
+    "prep_minutes": 3,
+    "drying_or_usability_window": "Zero downtime; partner sanitizes & packs up waste before leaving.",
+    "fee_model": "Fixed Upfront Rate",
+    "fee_detail": "Fixed upfront rate for selected grooming or spa services.",
+    "estimated_duration": "45 mins – 2 hrs",
+    "public_rating_tier": "4.9★ Rated Core Category",
+    "commonly_paired_services": ["full-home-deep-clean"],
+    "trust_note": "Trained UC beauticians & therapists using sealed, single-use mono-dose kits.",
+    "starter_doubts": [
+      {
+        "question": "Do I need to provide towels or sheets?",
+        "answer": "No, UC salon and spa partners bring disposable sheets, towels, and sealed single-use kits."
+      },
+      {
+        "question": "Who cleans up after waxing or haircut?",
+        "answer": "The partner carries disposable floor mats and waste bags, leaving your room clean before departure."
+      },
+      {
+        "question": "Can I combine facial and manicure in one visit?",
+        "answer": "Yes, Salon at Home services can be bundled into a single continuous session."
+      }
+    ]
+  }
+]
