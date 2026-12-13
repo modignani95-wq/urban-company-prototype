@@ -1380,3 +1380,115 @@ body {
   border: 1px solid var(--uc-border);
   flex-shrink: 0;
 }
+
+/* Native Urban Company Upfront Summary styling (overrides card-in-card look) */
+.uc-summary-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #e6e6ea;
+  background: #f6f6f7;
+  color: #0f0f10;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uc-summary-toggle.open {
+  background: #ffffff;
+  border-color: #0f0f10;
+}
+
+.uc-chip-neutral {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid #e2e2e8;
+  background: #ffffff;
+  color: #0f0f10;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.uc-chip-neutral.active {
+  background: #0f0f10;
+  border-color: #0f0f10;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.uc-native-summary {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.uc-native-summary-head {
+  padding: 6px 0 12px;
+  border-bottom: 1px solid #ebebef;
+}
+
+.uc-native-summary-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f0f10;
+  margin: 6px 0 2px;
+  letter-spacing: -0.015em;
+}
+
+.uc-native-summary-sub {
+  font-size: 12.5px;
+  color: #5c5c66;
+  margin: 0;
+}
+
+.uc-native-row {
+  padding: 13px 0;
+  border-bottom: 1px solid #ebebef;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.uc-native-row:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.uc-native-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #f5f5f7;
+  color: #0f0f10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uc-native-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f0f10;
+  margin: 0 0 6px;
+}
+
+.uc-native-link {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #6e42e5;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}

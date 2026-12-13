@@ -74,11 +74,11 @@ export const ServiceDetailSheet: React.FC<ServiceDetailSheetProps> = ({
       </div>
 
       <div className="uc-dropsheet-body" onClick={(e) => e.stopPropagation()}>
-        {/* 1. UPFRONT SUMMARY DROPDOWN (can be opened or closed) */}
+        {/* 1. UPFRONT SUMMARY DROPDOWN (native UC flat styling, closed initially) */}
         <div className="uc-dropsheet-section">
           <button
             type="button"
-            className={`uc-overview-dropdown-btn ${summaryOpen ? 'open' : ''}`}
+            className={`uc-summary-toggle ${summaryOpen ? 'open' : ''}`}
             onClick={() => setSummaryOpen((prev) => !prev)}
             aria-expanded={summaryOpen}
           >
@@ -97,7 +97,7 @@ export const ServiceDetailSheet: React.FC<ServiceDetailSheetProps> = ({
                   <button
                     key={chip.id}
                     type="button"
-                    className={`refine-chip ${chip.active ? 'active' : ''}`}
+                    className={`uc-chip-neutral ${chip.active ? 'active' : ''}`}
                     onClick={() => onToggleRefinementChip(chip.id)}
                     title={chip.effect}
                   >
