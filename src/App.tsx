@@ -1,15 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BookmarkCheck,
-  Download,
   Menu,
   Search,
   Share2,
   Star,
 } from 'lucide-react';
 import { PlanSheet } from './components/PlanSheet';
-import { AISettingsModal } from './components/AISettingsModal';
 import { ServiceThumb } from './components/ServiceThumb';
 import { ServiceDetailSheet } from './components/ServiceDetailSheet';
 import {
@@ -18,11 +16,6 @@ import {
   buildRealityCardFromIds,
 } from './services/hybridRouter';
 import type { AIConfig, RealityCardData, UCServiceItem } from './types/uc';
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
-}
 
 const KITCHEN_TILES = [
   { id: 'value-packs', label: 'Value packs', variant: 'value-packs' as const },
@@ -42,42 +35,8 @@ export function App() {
   const [addedAddOns, setAddedAddOns] = useState<string[]>([]);
   const [addedMicroIds, setAddedMicroIds] = useState<string[]>([]);
   const [showPlanSheet, setShowPlanSheet] = useState(false);
-  const [showAISettings, setShowAISettings] = useState(false);
-  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
-  const [aiConfig, setAiConfig] = useState<AIConfig>(() => {
-    const savedKey = sessionStorage.getItem('uc_guide_api_key') || '';
-    const savedProvider =
-      (sessionStorage.getItem('uc_guide_provider') as AIConfig['provider']) || 'auto';
-    return { provider: savedProvider, apiKey: savedKey };
-  });
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setInstallPrompt(e as BeforeInstallPromptEvent);
-    };
-    window.addEventListener('beforeinstallprompt', handler);
-    return () => window.removeEventListener('beforeinstallprompt', handler);
-  }, []);
-
-  const handleInstallClick = async () => {
-    if (!installPrompt) return;
-    await installPrompt.prompt();
-    await installPrompt.userChoice;
-    setInstallPrompt(null);
-  };
-
-  const handleSaveAIConfig = (next: AIConfig) => {
-    setAiConfig(next);
-    if (next.apiKey) {
-      sessionStorage.setItem('uc_guide_api_key', next.apiKey);
-      sessionStorage.setItem('uc_guide_provider', next.provider);
-    } else {
-      sessionStorage.removeItem('uc_guide_api_key');
-      sessionStorage.removeItem('uc_guide_provider');
-    }
-  };
+  const [aiConfig] = useState<AIConfig>({ provider: 'auto', apiKey: '' });
 
   const kitchenServices = useMemo(() => {
     const base = UC_CATALOG.filter(
@@ -176,8 +135,6 @@ export function App() {
     return 'appliances';
   };
 
-  const hasLiveKey = Boolean(aiConfig.apiKey.trim());
-
   return (
     <div className="app-shell">
       {/* Top Hero Banner matching real UC Kitchen Cleaning screen */}
@@ -201,20 +158,6 @@ export function App() {
           </button>
 
           <div className="uc-header-actions">
-            {installPrompt && (
-              <button type="button" className="install-btn" onClick={handleInstallClick}>
-                <Download size={12} /> Install
-              </button>
-            )}
-            <button
-              type="button"
-              className="ai-status-btn"
-              onClick={() => setShowAISettings(true)}
-              title="Configure Gemini / OpenAI API key"
-            >
-              <span className={`ai-status-dot ${hasLiveKey ? 'live' : ''}`} />
-              <span>{hasLiveKey ? 'Live AI' : 'AI Guide'}</span>
-            </button>
             <button
               type="button"
               className="uc-circle-btn"
@@ -403,14 +346,6 @@ export function App() {
           data={realityData}
           addedAddOnLabels={addedAddOns}
           onClose={() => setShowPlanSheet(false)}
-        />
-      )}
-
-      {showAISettings && (
-        <AISettingsModal
-          config={aiConfig}
-          onSave={handleSaveAIConfig}
-          onClose={() => setShowAISettings(false)}
         />
       )}
     </div>
