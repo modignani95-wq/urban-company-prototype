@@ -363,6 +363,8 @@ export function buildRealityCardFromIds(params: {
     drying_window: primary.drying_or_usability_window,
     fee_model: primary.fee_model,
     fee_detail: primary.fee_detail,
+    public_starting_price: primary.public_starting_price,
+    post_service_price_change: primary.post_service_price_change,
     estimated_duration: primary.estimated_duration,
     split_alert: {
       required: splitRequired,

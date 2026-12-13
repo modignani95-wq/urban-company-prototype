@@ -39,6 +39,8 @@ export interface UCServiceItem {
   drying_or_usability_window: string;
   fee_model: FeeModel;
   fee_detail: string;
+  public_starting_price: string;
+  post_service_price_change: string;
   estimated_duration: string;
   public_rating_tier: string;
   commonly_paired_services: string[];
@@ -83,6 +85,8 @@ export interface RealityCardData {
   drying_window: string;
   fee_model: FeeModel;
   fee_detail: string;
+  public_starting_price: string;
+  post_service_price_change: string;
   estimated_duration: string;
   split_alert: SplitCategoryAlert;
   trust_note: string;

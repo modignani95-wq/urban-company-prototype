@@ -34,6 +34,8 @@ export const RealityCard: React.FC<RealityCardProps> = ({
     drying_window,
     fee_model,
     fee_detail,
+    public_starting_price,
+    post_service_price_change,
     estimated_duration,
     split_alert,
     trust_note,
@@ -155,10 +157,20 @@ export const RealityCard: React.FC<RealityCardProps> = ({
         </div>
         <div className="row-body">
           <h4 className="uc-native-heading">How pricing works</h4>
-          <p className="row-text" style={{ fontWeight: 600 }}>
-            {friendlyFeeLabel}
+          <p className="row-text" style={{ fontWeight: 700, fontSize: 14 }}>
+            {public_starting_price} · {friendlyFeeLabel}
           </p>
           <p className="row-subtext">{fee_detail}</p>
+          <p
+            className="row-subtext"
+            style={{
+              marginTop: 5,
+              fontWeight: 600,
+              color: fee_model === 'Fixed Upfront Rate' ? '#0b7a4b' : '#9a5b00',
+            }}
+          >
+            {post_service_price_change}
+          </p>
         </div>
       </div>
 

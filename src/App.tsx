@@ -244,7 +244,7 @@ export function App() {
                     </div>
 
                     <div className="uc-service-row-meta">
-                      {svc.fee_model} <span>• {svc.estimated_duration}</span>
+                      {svc.public_starting_price} <span>• {svc.estimated_duration}</span>
                     </div>
 
                     <hr className="uc-service-row-dotted" />
