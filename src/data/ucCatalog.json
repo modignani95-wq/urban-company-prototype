@@ -5,17 +5,17 @@
     "category": "Kitchen Cleaning",
     "is_bundle": false,
     "included_tasks": [
-      "Gas stove, burners & hob degreasing",
-      "Backsplash tiles & oil-stain scrubbing",
-      "Countertop, sink & tap descaling",
-      "Cabinet exterior wipe-down (doors & handles)",
-      "Kitchen floor scrubbing & mopping"
+      "Gas stove, burners & cooking area oil removal",
+      "Wall tiles behind stove scrubbed clean",
+      "Kitchen slab, sink & water tap cleaning",
+      "Outside doors & handles of cabinets wiped",
+      "Kitchen floor scrubbed & mopped"
     ],
     "excluded_tasks": [
-      "Cabinet interiors (cabinets stay closed)",
-      "Chimney filter & motor degreasing",
-      "Fridge & microwave interior cleaning",
-      "Plumbing leak repair or tap replacement"
+      "Inside of cabinets (cabinets stay closed)",
+      "Chimney filter & motor cleaning",
+      "Inside of fridge & microwave",
+      "Fixing leaking taps or broken pipes"
     ],
     "add_on_options": [
       {
@@ -32,15 +32,15 @@
         "note": "Wipes shelves, door gaskets & microwave cavity"
       }
     ],
-    "prep_required": "Clear countertop & sink utensils only (~5 mins); cabinets stay closed.",
+    "prep_required": "Just clear vessels from the slab & sink (~5 mins). Cabinets stay closed.",
     "prep_minutes": 5,
-    "drying_or_usability_window": "Ready for cooking ~30 mins after wipe-down; floor dries in 15 mins.",
+    "drying_or_usability_window": "Safe to cook in ~30 mins after cleaning; floor dries in 15 mins.",
     "fee_model": "Fixed Upfront Rate",
-    "fee_detail": "Fixed upfront rate for standard kitchen size; add-ons shown separately before checkout.",
+    "fee_detail": "One fixed price for a standard kitchen. Any add-ons are shown clearly before booking.",
     "estimated_duration": "1 hr 30 mins – 2 hrs",
     "public_rating_tier": "4.8★ Rated Core Category",
     "commonly_paired_services": ["chimney-deep-clean", "pest-control-general"],
-    "trust_note": "Verified UC cleaning crew with food-safe degreasers and standardized scrubbing pads.",
+    "trust_note": "Verified UC team with kitchen-safe cleaners and clean scrubbers.",
     "starter_doubts": [
       {
         "question": "Do I need to empty my kitchen cabinets?",
@@ -62,15 +62,15 @@
     "category": "Kitchen Cleaning",
     "is_bundle": false,
     "included_tasks": [
-      "Cabinet interiors & shelf sanitization",
-      "Gas stove, burners & backsplash degreasing",
-      "Countertop, sink & exhaust fan cleaning",
+      "Inside of all cabinets & shelves cleaned",
+      "Gas stove, burners & wall tiles oil removal",
+      "Kitchen slab, sink & exhaust fan cleaning",
       "Wall tiles, switches & floor scrubbing"
     ],
     "excluded_tasks": [
-      "Chimney internal motor & ducting",
-      "Utensil washing or organizing",
-      "Plumbing or electrical fixture repair"
+      "Electric chimney motor & pipe",
+      "Washing utensils or arranging jars",
+      "Tap repair or electrical work"
     ],
     "add_on_options": [
       {
@@ -81,11 +81,11 @@
         "note": "Covers mesh/baffle filter & hood degreasing"
       }
     ],
-    "prep_required": "Empty all kitchen cabinets & clear countertop (~25 mins) before arrival.",
+    "prep_required": "Empty all kitchen cabinets & clear the slab (~25 mins) before the team arrives.",
     "prep_minutes": 25,
-    "drying_or_usability_window": "Cabinet interiors dry in ~45 mins before restocking jars.",
+    "drying_or_usability_window": "Cabinets dry in ~45 mins before you put jars back.",
     "fee_model": "Fixed Upfront Rate",
-    "fee_detail": "Fixed upfront rate based on kitchen size (occupied vs. empty).",
+    "fee_detail": "One fixed price based on your kitchen size.",
     "estimated_duration": "2 hrs 30 mins – 3 hrs",
     "public_rating_tier": "4.8★ Rated Core Category",
     "commonly_paired_services": ["chimney-deep-clean", "pest-control-general"],
@@ -111,15 +111,15 @@
     "category": "Kitchen Cleaning",
     "is_bundle": true,
     "included_tasks": [
-      "Gas stove, backsplash tiles & hob degreasing",
-      "Chimney baffle/mesh filter & hood degreasing",
-      "Countertop, sink & cabinet exterior wipe-down",
+      "Gas stove, wall tiles & cooking area oil removal",
+      "Chimney filters & hood grease cleaning",
+      "Kitchen slab, sink & cabinet outside doors wiped",
       "Kitchen floor scrubbing"
     ],
     "excluded_tasks": [
-      "Cabinet interiors (unless Full Kitchen selected)",
-      "Chimney PCB / motor electrical repair",
-      "External duct pipe replacement"
+      "Inside of cabinets (kept closed)",
+      "Chimney motor or switch repair",
+      "Changing chimney duct pipe"
     ],
     "add_on_options": [
       {
@@ -130,11 +130,11 @@
         "note": "Requires emptying shelves (~25 mins prep)"
       }
     ],
-    "prep_required": "Clear countertop & keep chimney switched off to cool (~5 mins); cabinets stay closed.",
+    "prep_required": "Clear the slab & keep chimney off to cool (~5 mins). Cabinets stay closed.",
     "prep_minutes": 5,
-    "drying_or_usability_window": "Chimney filters air-dry in ~45 mins; stove usable in ~30 mins.",
+    "drying_or_usability_window": "Chimney filters dry in ~45 mins; stove ready in ~30 mins.",
     "fee_model": "Fixed Upfront Rate",
-    "fee_detail": "Combined fixed upfront rate covering both kitchen surfaces and chimney degreasing.",
+    "fee_detail": "One combined fixed price for both kitchen & chimney cleaning.",
     "estimated_duration": "2 hrs – 2 hrs 30 mins",
     "public_rating_tier": "4.8★ Rated Core Category",
     "commonly_paired_services": ["pest-control-general", "plumber-visit"],

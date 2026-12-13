@@ -2,125 +2,47 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BookmarkCheck,
-  ChevronRight,
   Download,
+  Menu,
   Search,
   Share2,
-  ShieldCheck,
-  Sparkles,
   Star,
 } from 'lucide-react';
-import { EntryBar } from './components/EntryBar';
-import { RealityCard } from './components/RealityCard';
-import { DoubtBuster } from './components/DoubtBuster';
 import { PlanSheet } from './components/PlanSheet';
 import { AISettingsModal } from './components/AISettingsModal';
+import { ServiceThumb } from './components/ServiceThumb';
+import { ServiceDetailSheet } from './components/ServiceDetailSheet';
 import {
   UC_CATALOG,
   applyRefinementChipToggle,
   buildRealityCardFromIds,
-  deterministicRouteQuery,
-  getClarifierForCategory,
-  routeWithLiveAI,
 } from './services/hybridRouter';
-import type { AIConfig, ClarifyingPrompt, RealityCardData, UCServiceItem } from './types/uc';
+import type { AIConfig, RealityCardData, UCServiceItem } from './types/uc';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-const CATEGORY_TO_HERO: Record<
-  string,
-  { title: string; rating: string; guarantee: string; catalogCategory: string[] }
-> = {
-  Kitchen: {
-    title: 'Kitchen Cleaning',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Food-safe degreasers & standardized equipment',
-    catalogCategory: ['Kitchen Cleaning', 'Appliance Repair'],
-  },
-  Bathroom: {
-    title: 'Bathroom Cleaning',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Tile-safe descalers & hygiene-verified partners',
-    catalogCategory: ['Bathroom Cleaning', 'Plumber'],
-  },
-  AC: {
-    title: 'AC Service & Repair',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Up to 180 days warranty on repairs & spare parts',
-    catalogCategory: ['AC Service & Repair', 'Electrician'],
-  },
-  'Sofa/Carpet': {
-    title: 'Sofa & Mattress Cleaning',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Fabric-safe low-moisture foam extraction',
-    catalogCategory: ['Sofa/Mattress Cleaning'],
-  },
-  Plumber: {
-    title: 'Plumber',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Transparent on-site rate card & verified pros',
-    catalogCategory: ['Plumber', 'Bathroom Cleaning'],
-  },
-  Electrician: {
-    title: 'Electrician',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Safety-gear equipped pros & standardized rates',
-    catalogCategory: ['Electrician', 'AC Service & Repair'],
-  },
-  Salon: {
-    title: 'Salon & Spa at Home',
-    rating: '4.9★ Rated Core Category',
-    guarantee: 'Sealed single-use mono-dose kits',
-    catalogCategory: ['Salon/Spa'],
-  },
-  Appliances: {
-    title: 'Appliance Repair',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Up to 180 days warranty on replaced parts',
-    catalogCategory: ['Appliance Repair'],
-  },
-  'Pest Control': {
-    title: 'Pest Control',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Low-odor govt-approved formulations',
-    catalogCategory: ['Pest Control', 'Kitchen Cleaning'],
-  },
-  'Full Home': {
-    title: 'Full-Home Deep Cleaning',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Multi-person crew with floor-scrubbing machines',
-    catalogCategory: ['Full-Home Deep Cleaning'],
-  },
-  Carpenter: {
-    title: 'Carpenter',
-    rating: '4.8★ Rated Core Category',
-    guarantee: 'Standardized fittings & transparent rate card',
-    catalogCategory: ['Carpenter'],
-  },
-};
+const KITCHEN_TILES = [
+  { id: 'value-packs', label: 'Value packs', variant: 'value-packs' as const },
+  { id: 'chimney', label: 'Chimney cleaning', variant: 'chimney-deep-clean' as const },
+  { id: 'complete', label: 'Complete kitchen cleaning', variant: 'kitchen-deep-clean' as const },
+  { id: 'appliances', label: 'Appliance cleaning', variant: 'appliances' as const },
+  { id: 'cabinets', label: 'Cabinets & tiles', variant: 'kitchen-express-exterior' as const },
+  { id: 'mini', label: 'Mini services', variant: 'mini' as const },
+] as const;
+
+type TileId = (typeof KITCHEN_TILES)[number]['id'];
 
 export function App() {
-  const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string>('Kitchen');
-  const [clarifier, setClarifier] = useState<ClarifyingPrompt | null>(null);
-  // Pre-load Kitchen Cleaning micro-service Reality Card so mentors see it immediately inside Kitchen
-  const [realityData, setRealityData] = useState<RealityCardData | null>(() =>
-    buildRealityCardFromIds({
-      primaryId: 'kitchen-express-exterior',
-      activeChipIds: ['skip-cabinets'],
-      reasoningNote: 'Showing default Kitchen micro-service. Toggle chips or describe your exact need to filter.',
-    })
-  );
-  const [blockedMsg, setBlockedMsg] = useState<string | null>(null);
+  const [activeTile, setActiveTile] = useState<TileId>('value-packs');
+  const [detailSheetOpen, setDetailSheetOpen] = useState(false);
+  const [realityData, setRealityData] = useState<RealityCardData | null>(null);
   const [addedAddOns, setAddedAddOns] = useState<string[]>([]);
-  const [addedMicroIds, setAddedMicroIds] = useState<string[]>(['kitchen-express-exterior']);
-  const [isLoading, setIsLoading] = useState(false);
+  const [addedMicroIds, setAddedMicroIds] = useState<string[]>([]);
   const [showPlanSheet, setShowPlanSheet] = useState(false);
   const [showAISettings, setShowAISettings] = useState(false);
-  const [showSearchBar, setShowSearchBar] = useState(true);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   const [aiConfig, setAiConfig] = useState<AIConfig>(() => {
@@ -157,87 +79,68 @@ export function App() {
     }
   };
 
-  const syncHeroCategoryFromResult = (res: RealityCardData) => {
-    const cat = res.primary_service.category;
-    const match = Object.entries(CATEGORY_TO_HERO).find(
-      ([, v]) => v.title === cat || v.catalogCategory[0] === cat
+  const kitchenServices = useMemo(() => {
+    const base = UC_CATALOG.filter(
+      (item) =>
+        item.category === 'Kitchen Cleaning' || item.service_id === 'chimney-deep-clean'
     );
-    if (match) setActiveCategory(match[0]);
-    setAddedMicroIds([
-      res.primary_service.service_id,
-      ...res.secondary_services.map((s) => s.service_id),
-    ]);
-  };
 
-  const handleSubmitQuery = async (
-    text: string,
-    imageBase64?: string,
-    imageMime?: string
-  ) => {
-    setIsLoading(true);
-    setBlockedMsg(null);
-    setClarifier(null);
+    if (activeTile === 'chimney') {
+      return base.filter(
+        (s) =>
+          s.service_id === 'chimney-deep-clean' || s.service_id === 'kitchen-chimney-bundle'
+      );
+    }
+    if (activeTile === 'complete') {
+      return base.filter((s) => s.service_id === 'kitchen-deep-clean');
+    }
+    if (activeTile === 'cabinets' || activeTile === 'mini') {
+      return base.filter((s) => s.service_id === 'kitchen-express-exterior');
+    }
+    if (activeTile === 'appliances') {
+      return UC_CATALOG.filter((s) => s.category === 'Appliance Repair');
+    }
+    return [...base].sort((a, b) => (a.is_bundle === b.is_bundle ? 0 : a.is_bundle ? -1 : 1));
+  }, [activeTile]);
+
+  const sectionHeading = useMemo(() => {
+    const found = KITCHEN_TILES.find((t) => t.id === activeTile);
+    return found ? found.label : 'Value packs';
+  }, [activeTile]);
+
+  const handleOpenServiceDropSheet = (svc: UCServiceItem) => {
     setAddedAddOns([]);
-
-    const result = await routeWithLiveAI({
-      query: text,
-      imageBase64,
-      imageMimeType: imageMime,
-      config: aiConfig,
+    const card = buildRealityCardFromIds({
+      primaryId: svc.service_id,
+      aiSource: aiConfig.apiKey ? 'gemini-live' : 'catalog-router',
     });
-
-    if ('blockedReason' in result) {
-      setBlockedMsg(result.blockedReason);
-      setRealityData(null);
-    } else {
-      setRealityData(result);
-      syncHeroCategoryFromResult(result);
-    }
-    setIsLoading(false);
+    setRealityData(card);
+    setDetailSheetOpen(true);
   };
 
-  const handleSelectCategory = (category: string) => {
-    setBlockedMsg(null);
-    setActiveCategory(category);
-    setAddedAddOns([]);
-    const prompt = getClarifierForCategory(category);
-    setClarifier(prompt);
-
-    const hero = CATEGORY_TO_HERO[category];
-    if (hero) {
-      const firstMatch = UC_CATALOG.find((s) => s.category === hero.catalogCategory[0]);
-      if (firstMatch) {
-        const card = buildRealityCardFromIds({
-          primaryId: firstMatch.service_id,
+  const handleToggleMicroAdd = (
+    e: React.MouseEvent,
+    svc: UCServiceItem
+  ) => {
+    e.stopPropagation();
+    setAddedMicroIds((prev) =>
+      prev.includes(svc.service_id)
+        ? prev.filter((id) => id !== svc.service_id)
+        : [...prev, svc.service_id]
+    );
+    if (!realityData || realityData.primary_service.service_id !== svc.service_id) {
+      setRealityData(
+        buildRealityCardFromIds({
+          primaryId: svc.service_id,
           aiSource: aiConfig.apiKey ? 'gemini-live' : 'catalog-router',
-        });
-        setRealityData(card);
-        setAddedMicroIds([firstMatch.service_id]);
-      }
-    }
-  };
-
-  const handleClarifierChip = (chipLabel: string) => {
-    const combined = activeCategory ? `${activeCategory}: ${chipLabel}` : chipLabel;
-    setQuery(combined);
-    setClarifier(null);
-    const res = deterministicRouteQuery(combined);
-    if ('blockedReason' in res) {
-      setBlockedMsg(res.blockedReason);
-    } else {
-      setRealityData(res);
-      syncHeroCategoryFromResult(res);
+        })
+      );
     }
   };
 
   const handleToggleRefinementChip = (chipId: string) => {
     if (!realityData) return;
-    const updated = applyRefinementChipToggle(realityData, chipId);
-    setRealityData(updated);
-    setAddedMicroIds([
-      updated.primary_service.service_id,
-      ...updated.secondary_services.map((s) => s.service_id),
-    ]);
+    setRealityData(applyRefinementChipToggle(realityData, chipId));
   };
 
   const handleToggleAddOn = (label: string, linkedServiceId?: string) => {
@@ -246,306 +149,217 @@ export function App() {
     );
 
     if (linkedServiceId && realityData) {
-      const alreadyPrimary = realityData.primary_service.service_id === linkedServiceId;
-      const alreadySecondary = realityData.secondary_services.some(
-        (s) => s.service_id === linkedServiceId
-      );
-      if (!alreadyPrimary && !alreadySecondary && linkedServiceId !== 'chimney-deep-clean') {
-        const nextSecondary = [
-          ...realityData.secondary_services.map((s) => s.service_id),
-          linkedServiceId,
-        ];
-        const updated = buildRealityCardFromIds({
-          primaryId: realityData.primary_service.service_id,
-          secondaryIds: nextSecondary,
-          activeChipIds: realityData.refinement_chips.filter((c) => c.active).map((c) => c.id),
-          aiSource: realityData.ai_source,
-        });
-        setRealityData(updated);
-        setAddedMicroIds([
-          updated.primary_service.service_id,
-          ...updated.secondary_services.map((s) => s.service_id),
-        ]);
-      } else if (
+      if (
         linkedServiceId === 'chimney-deep-clean' &&
         realityData.primary_service.category === 'Kitchen Cleaning'
       ) {
-        const updated = buildRealityCardFromIds({
-          primaryId: 'kitchen-chimney-bundle',
-          activeChipIds: ['skip-cabinets', 'add-chimney'],
-          aiSource: realityData.ai_source,
-        });
-        setRealityData(updated);
-        setAddedMicroIds(['kitchen-chimney-bundle']);
+        setRealityData(
+          buildRealityCardFromIds({
+            primaryId: 'kitchen-chimney-bundle',
+            activeChipIds: ['skip-cabinets', 'add-chimney'],
+            aiSource: realityData.ai_source,
+          })
+        );
       }
     }
   };
 
-  const handleSelectMicroService = (service: UCServiceItem) => {
-    setClarifier(null);
-    setBlockedMsg(null);
-    setAddedAddOns([]);
-    const card = buildRealityCardFromIds({
-      primaryId: service.service_id,
-      aiSource: aiConfig.apiKey ? realityData?.ai_source || 'catalog-router' : 'catalog-router',
-    });
-    setRealityData(card);
-    setAddedMicroIds([service.service_id]);
+  const getThumbVariant = (serviceId: string) => {
+    if (
+      serviceId === 'kitchen-express-exterior' ||
+      serviceId === 'kitchen-deep-clean' ||
+      serviceId === 'kitchen-chimney-bundle' ||
+      serviceId === 'chimney-deep-clean'
+    ) {
+      return serviceId;
+    }
+    return 'appliances';
   };
-
-  const handleToggleMicroAdd = (serviceId: string) => {
-    setAddedMicroIds((prev) =>
-      prev.includes(serviceId) ? prev.filter((id) => id !== serviceId) : [...prev, serviceId]
-    );
-  };
-
-  const heroInfo = CATEGORY_TO_HERO[activeCategory] || CATEGORY_TO_HERO.Kitchen;
-
-  const microServices = useMemo(() => {
-    const allowedCats = heroInfo.catalogCategory;
-    const list = UC_CATALOG.filter((item) => {
-      if (activeCategory === 'Kitchen') {
-        return (
-          item.category === 'Kitchen Cleaning' || item.service_id === 'chimney-deep-clean'
-        );
-      }
-      return allowedCats.includes(item.category);
-    });
-
-    if (!realityData) return list;
-    const primaryId = realityData.primary_service.service_id;
-    return [...list].sort((a, b) =>
-      a.service_id === primaryId ? -1 : b.service_id === primaryId ? 1 : 0
-    );
-  }, [activeCategory, heroInfo.catalogCategory, realityData]);
 
   const hasLiveKey = Boolean(aiConfig.apiKey.trim());
 
   return (
     <div className="app-shell">
-      {/* Authentic UC Service Page Top Nav */}
-      <div className="uc-top-nav">
-        <button
-          type="button"
-          className="uc-circle-btn"
-          aria-label="Reset to Kitchen Cleaning"
-          onClick={() => handleSelectCategory('Kitchen')}
-        >
-          <ArrowLeft size={16} />
-        </button>
+      {/* Top Hero Banner matching real UC Kitchen Cleaning screen */}
+      <div
+        className="uc-banner-hero photo"
+        style={{
+          backgroundImage: `linear-gradient(to bottom, rgba(15, 15, 16, 0.25) 0%, rgba(15, 15, 16, 0.55) 100%), url(${import.meta.env.BASE_URL}images/hero-kitchen-cleaning.jpg)`,
+        }}
+      >
+        <div className="uc-banner-overlay-nav">
+          <button
+            type="button"
+            className="uc-circle-btn"
+            aria-label="Back"
+            onClick={() => {
+              setActiveTile('value-packs');
+              setDetailSheetOpen(false);
+            }}
+          >
+            <ArrowLeft size={16} />
+          </button>
 
-        <div className="uc-header-actions">
-          {installPrompt && (
-            <button type="button" className="install-btn" onClick={handleInstallClick}>
-              <Download size={12} /> Install
+          <div className="uc-header-actions">
+            {installPrompt && (
+              <button type="button" className="install-btn" onClick={handleInstallClick}>
+                <Download size={12} /> Install
+              </button>
+            )}
+            <button
+              type="button"
+              className="ai-status-btn"
+              onClick={() => setShowAISettings(true)}
+              title="Configure Gemini / OpenAI API key"
+            >
+              <span className={`ai-status-dot ${hasLiveKey ? 'live' : ''}`} />
+              <span>{hasLiveKey ? 'Live AI' : 'AI Guide'}</span>
             </button>
-          )}
-          <button
-            type="button"
-            className="ai-status-btn"
-            onClick={() => setShowAISettings(true)}
-            title="Configure Gemini / OpenAI API key"
-          >
-            <span className={`ai-status-dot ${hasLiveKey ? 'live' : ''}`} />
-            <span>{hasLiveKey ? 'Live AI' : 'Catalog AI'}</span>
-          </button>
-          <button
-            type="button"
-            className="uc-circle-btn"
-            aria-label="Toggle Scope Filter"
-            onClick={() => setShowSearchBar((s) => !s)}
-          >
-            <Search size={15} />
-          </button>
-          <button
-            type="button"
-            className="uc-circle-btn"
-            aria-label="Share Service Plan"
-            onClick={() => realityData && setShowPlanSheet(true)}
-          >
-            <Share2 size={15} />
-          </button>
+            <button
+              type="button"
+              className="uc-circle-btn"
+              aria-label="All packages"
+              onClick={() => setActiveTile('value-packs')}
+            >
+              <Search size={15} />
+            </button>
+            <button
+              type="button"
+              className="uc-circle-btn"
+              aria-label="Share Service Plan"
+              onClick={() => realityData && setShowPlanSheet(true)}
+            >
+              <Share2 size={15} />
+            </button>
+          </div>
+        </div>
+
+        <div className="uc-banner-caption">
+          They need professional care...
+        </div>
+        <div className="uc-banner-progress">
+          <div className="uc-banner-progress-fill" />
         </div>
       </div>
 
-      {/* UC Service Hero Header */}
-      <header className="uc-service-hero">
-        <div className="uc-service-title-row">
-          <div>
-            <h1 className="uc-service-h1">{heroInfo.title}</h1>
-            <div className="uc-service-rating">
-              <Star size={12} fill="currentColor" />
-              <span>{heroInfo.rating}</span>
-            </div>
-          </div>
-          <span
-            className="badge-bundle"
-            style={{ background: 'var(--uc-accent-soft)', color: 'var(--uc-accent)' }}
-          >
-            Scope &amp; Reality Guide
-          </span>
-        </div>
-
-        <div className="uc-warranty-bar">
-          <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <ShieldCheck size={16} style={{ color: 'var(--uc-text)' }} />
-            <span>{heroInfo.guarantee}</span>
-          </span>
-          <ChevronRight size={15} />
+      {/* Kitchen Cleaning Title + Rating */}
+      <header className="uc-service-hero" style={{ borderBottom: 'none', paddingTop: 14 }}>
+        <h1 className="uc-service-h1">Kitchen Cleaning</h1>
+        <div className="uc-service-rating" style={{ borderBottom: '1px dotted #9a9aa6', textDecoration: 'none' }}>
+          <Star size={12} fill="currentColor" />
+          <span>4.8★ Rated Core Category</span>
         </div>
       </header>
 
-      <main className="main-content">
-        {showSearchBar && (
-          <EntryBar
-            query={query}
-            onQueryChange={setQuery}
-            onSubmitQuery={handleSubmitQuery}
-            onSelectCategory={handleSelectCategory}
-            activeCategory={activeCategory}
-            isLoading={isLoading}
-          />
-        )}
+      <div className="uc-section-divider" />
 
-        {blockedMsg && <div className="blocked-banner">{blockedMsg}</div>}
+      {/* 3x2 Sub-Category Icon Grid (exact UC screenshot layout) */}
+      <section className="uc-cat-grid" aria-label="Kitchen sub-categories">
+        {KITCHEN_TILES.map((tile) => (
+          <button
+            key={tile.id}
+            type="button"
+            className={`uc-cat-tile ${activeTile === tile.id ? 'active' : ''}`}
+            onClick={() => {
+              setActiveTile(tile.id);
+              setDetailSheetOpen(false);
+            }}
+          >
+            <ServiceThumb variant={tile.variant} size="sm" />
+            <span className="uc-cat-tile-label">{tile.label}</span>
+          </button>
+        ))}
+      </section>
 
-        {clarifier && (
-          <section className="clarifier-card" aria-label="Quick clarifying question">
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-                fontSize: 11,
-                fontWeight: 700,
-                color: 'var(--uc-accent)',
-              }}
-            >
-              <Sparkles size={13} /> FILTER {heroInfo.title.toUpperCase()} MICRO-SERVICES
-            </div>
-            <p className="clarifier-q">{clarifier.question}</p>
-            <div className="chip-wrap">
-              {clarifier.chips.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className="refine-chip"
-                  onClick={() => handleClarifierChip(c.label)}
-                >
-                  {c.label}
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
+      <div className="uc-section-divider" />
 
-        {realityData && (
-          <>
-            {/* 4 Dynamic Refinement Chips */}
-            <div>
-              <div className="row-label">Filter Micro-Services</div>
-              <div className="chip-wrap">
-                {realityData.refinement_chips.slice(0, 4).map((chip) => (
-                  <button
-                    key={chip.id}
-                    type="button"
-                    className={`refine-chip ${chip.active ? 'active' : ''}`}
-                    onClick={() => handleToggleRefinementChip(chip.id)}
-                    title={chip.effect}
-                  >
-                    {chip.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+      {/* Flat 2-Column UC Service Rows */}
+      <main className="main-content" style={{ paddingTop: 14 }}>
+        <h2 className="uc-section-heading" style={{ fontSize: 19, marginBottom: 4 }}>
+          {sectionHeading}
+        </h2>
 
-            {/* Primary Output: 5-Second Reality Card */}
-            <RealityCard
-              data={realityData}
-              addedAddOnLabels={addedAddOns}
-              onToggleAddOn={handleToggleAddOn}
-              onPreviewService={(id) => {
-                const found = UC_CATALOG.find((s) => s.service_id === id);
-                if (found) {
-                  handleSelectMicroService(found);
-                  const match = Object.entries(CATEGORY_TO_HERO).find(
-                    ([, v]) => v.catalogCategory[0] === found.category
-                  );
-                  if (match) setActiveCategory(match[0]);
-                }
-              }}
-            />
+        <div>
+          {kitchenServices.map((svc) => {
+            const isAdded = addedMicroIds.includes(svc.service_id);
 
-            {/* Filtered "Select your service" Micro-Services List (matching UC screenshot) */}
-            <section aria-label="Filtered micro-services">
-              <h2 className="uc-section-heading">
-                Select your service ({microServices.length})
-              </h2>
-              <div className="uc-micro-list">
-                {microServices.map((svc) => {
-                  const isBestMatch = realityData.primary_service.service_id === svc.service_id;
-                  const isAdded = addedMicroIds.includes(svc.service_id);
-                  return (
-                    <div
-                      key={svc.service_id}
-                      className={`uc-micro-card ${isBestMatch ? 'highlighted' : ''}`}
-                    >
-                      <div className="uc-micro-top">
-                        <div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                            <h3 className="uc-micro-name">{svc.service_name}</h3>
-                            {isBestMatch && (
-                              <span className="badge-bundle" style={{ fontSize: 10 }}>
-                                Best Match
-                              </span>
-                            )}
-                          </div>
-                          <div className="uc-micro-meta">
-                            {svc.fee_model} • {svc.estimated_duration} • Prep ~{svc.prep_minutes} mins
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          className={`uc-add-btn ${isAdded ? 'added' : ''}`}
-                          onClick={() => handleToggleMicroAdd(svc.service_id)}
-                        >
-                          {isAdded ? '✓ Added' : 'Add'}
-                        </button>
-                      </div>
+            return (
+              <div
+                key={svc.service_id}
+                className="uc-service-row"
+                style={{ cursor: 'pointer' }}
+                onClick={() => handleOpenServiceDropSheet(svc)}
+              >
+                <div className="uc-service-row-grid">
+                  {/* Left Column */}
+                  <div className="uc-service-row-left">
+                    <h3 className="uc-service-row-title">{svc.service_name}</h3>
 
-                      <ul className="uc-micro-bullets">
-                        <li>{svc.included_tasks[0]}</li>
-                        <li>{svc.prep_required}</li>
-                      </ul>
-
-                      <button
-                        type="button"
-                        className="uc-view-details-btn"
-                        onClick={() => handleSelectMicroService(svc)}
-                      >
-                        {isBestMatch ? 'Showing in 5-Sec Reality Card ↑' : 'Inspect 5-Sec Reality Card →'}
-                      </button>
+                    <div className="uc-service-row-rating">
+                      <Star size={11} fill="currentColor" />
+                      <span>4.8★ Rated Core Category</span>
                     </div>
-                  );
-                })}
-              </div>
-            </section>
 
-            {/* Contextual Doubt-Buster */}
-            <DoubtBuster
-              service={realityData.primary_service}
-              starterDoubts={realityData.starter_doubts}
-              aiConfig={aiConfig}
-            />
-          </>
-        )}
+                    <div className="uc-service-row-meta">
+                      {svc.fee_model} <span>• {svc.estimated_duration}</span>
+                    </div>
+
+                    <hr className="uc-service-row-dotted" />
+
+                    <ul className="uc-micro-bullets">
+                      <li>{svc.included_tasks[0]}</li>
+                      <li>Prep: {svc.prep_required}</li>
+                    </ul>
+
+                    <button
+                      type="button"
+                      className="uc-view-details-btn"
+                      style={{ marginTop: 8 }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleOpenServiceDropSheet(svc);
+                      }}
+                    >
+                      View details
+                    </button>
+                  </div>
+
+                  {/* Right Column: Thumbnail + Overlapping Add Button */}
+                  <div className="uc-service-row-right">
+                    <ServiceThumb variant={getThumbVariant(svc.service_id)} size="lg" />
+                    <button
+                      type="button"
+                      className={`uc-float-add-btn ${isAdded ? 'added' : ''}`}
+                      onClick={(e) => handleToggleMicroAdd(e, svc)}
+                    >
+                      {isAdded ? 'Added' : 'Add'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
         <footer className="guardrail-footer">
           AI-native service discovery prototype grounded in public Urban Company core categories. Does not book or access live UC accounts.
         </footer>
       </main>
 
-      {realityData && (
+      {/* Floating Menu Pill matching UC screenshot */}
+      <button
+        type="button"
+        className="uc-floating-menu-pill"
+        style={{ bottom: addedMicroIds.length > 0 && realityData ? 74 : 18 }}
+        onClick={() => {
+          setActiveTile('value-packs');
+          window.scrollTo({ top: 170, behavior: 'smooth' });
+        }}
+      >
+        <Menu size={14} /> Menu
+      </button>
+
+      {addedMicroIds.length > 0 && realityData && !detailSheetOpen && (
         <div className="bottom-cta-bar">
           <button
             type="button"
@@ -555,6 +369,33 @@ export function App() {
             <BookmarkCheck size={17} /> Save My Service Plan
           </button>
         </div>
+      )}
+
+      {/* Drop Sheet when clicking View details or any service row */}
+      {detailSheetOpen && realityData && (
+        <ServiceDetailSheet
+          data={realityData}
+          addedAddOnLabels={addedAddOns}
+          isAdded={addedMicroIds.includes(realityData.primary_service.service_id)}
+          aiConfig={aiConfig}
+          onToggleAdd={() => {
+            const id = realityData.primary_service.service_id;
+            setAddedMicroIds((prev) =>
+              prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+            );
+          }}
+          onToggleRefinementChip={handleToggleRefinementChip}
+          onToggleAddOn={handleToggleAddOn}
+          onPreviewService={(id) => {
+            const found = UC_CATALOG.find((s) => s.service_id === id);
+            if (found) handleOpenServiceDropSheet(found);
+          }}
+          onSavePlan={() => {
+            setDetailSheetOpen(false);
+            setShowPlanSheet(true);
+          }}
+          onClose={() => setDetailSheetOpen(false)}
+        />
       )}
 
       {showPlanSheet && realityData && (

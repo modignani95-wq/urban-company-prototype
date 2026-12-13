@@ -1,13 +1,15 @@
 import React from 'react';
 import {
   Check,
-  X,
-  ClipboardList,
+  ListChecks,
+  Sparkles,
   IndianRupee,
   Clock,
   ShieldCheck,
-  Layers,
   AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  XCircle,
 } from 'lucide-react';
 import type { RealityCardData } from '../types/uc';
 
@@ -41,19 +43,24 @@ export const RealityCard: React.FC<RealityCardProps> = ({
     reasoning_note,
   } = data;
 
+  const friendlyFeeLabel =
+    fee_model === 'Fixed Upfront Rate'
+      ? 'Fixed Price (No Surprises)'
+      : 'Check-up Fee + Rate Card';
+
   return (
-    <article className="reality-card" aria-label="5-Second Reality Card">
+    <article className="reality-card" aria-label="5-Point Service Overview">
       <div className="reality-header">
         <div className="reality-badges">
           {is_bundle_match && (
-            <span className="badge-bundle">{bundle_badge_text || 'UC Bundle Match'}</span>
+            <span className="badge-bundle">{bundle_badge_text || 'Combo Bundle'}</span>
           )}
           {split_alert.required && (
             <span
               className="badge-bundle"
               style={{ background: 'var(--uc-amber-soft)', color: 'var(--uc-amber)' }}
             >
-              2-Specialist Plan
+              2 Separate Visits
             </span>
           )}
           <span className="badge-rating">{primary_service.public_rating_tier}</span>
@@ -69,13 +76,13 @@ export const RealityCard: React.FC<RealityCardProps> = ({
       </div>
 
       <div className="reality-rows">
-        {/* Row 1: Scope Reality */}
+        {/* 1. What's Included & Excluded */}
         <div className="reality-row">
-          <div className="row-icon">
-            <Layers size={15} />
+          <div className="row-icon" style={{ background: 'var(--uc-green-soft)', color: 'var(--uc-green)' }}>
+            <Sparkles size={15} />
           </div>
           <div className="row-body">
-            <h3 className="row-title">1. Scope Reality</h3>
+            <h3 className="row-title">1. What&apos;s Included &amp; What&apos;s Not</h3>
             <div className="scope-list">
               {scope_items.map((item, idx) => {
                 const isAdded =
@@ -84,9 +91,9 @@ export const RealityCard: React.FC<RealityCardProps> = ({
                   <div key={`${item.label}-${idx}`} className="scope-item">
                     <div className="scope-left">
                       {item.status === 'included' ? (
-                        <Check size={15} className="scope-check" />
+                        <CheckCircle2 size={15} className="scope-check" />
                       ) : (
-                        <X size={15} className="scope-cross" />
+                        <XCircle size={15} className="scope-cross" />
                       )}
                       <span
                         className={
@@ -104,7 +111,13 @@ export const RealityCard: React.FC<RealityCardProps> = ({
                           onToggleAddOn(item.add_on_label!, item.linked_service_id)
                         }
                       >
-                        {isAdded ? '✓ Added' : item.add_on_label}
+                        {isAdded ? (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                            <Check size={11} /> Added
+                          </span>
+                        ) : (
+                          item.add_on_label
+                        )}
                       </button>
                     )}
                   </div>
@@ -114,31 +127,35 @@ export const RealityCard: React.FC<RealityCardProps> = ({
           </div>
         </div>
 
-        {/* Row 2: Prep & Aftermath */}
+        {/* 2. What You Do Before & After */}
         <div className="reality-row">
-          <div className="row-icon">
-            <ClipboardList size={15} />
+          <div className="row-icon" style={{ background: '#fdf6e7', color: '#9a5b00' }}>
+            <ListChecks size={15} />
           </div>
           <div className="row-body">
-            <h3 className="row-title">2. Prep &amp; Aftermath</h3>
-            <p className="row-text">{prep_summary}</p>
-            <p className="row-subtext">{drying_window}</p>
+            <h3 className="row-title">2. What You Do Before &amp; After</h3>
+            <p className="row-text">
+              <strong>Before:</strong> {prep_summary}
+            </p>
+            <p className="row-subtext">
+              <strong>After:</strong> {drying_window}
+            </p>
           </div>
         </div>
 
-        {/* Row 3: Fee Reality */}
+        {/* 3. How Pricing Works */}
         <div className="reality-row">
-          <div className="row-icon">
+          <div className="row-icon" style={{ background: 'var(--uc-accent-soft)', color: 'var(--uc-accent)' }}>
             <IndianRupee size={15} />
           </div>
           <div className="row-body">
-            <h3 className="row-title">3. Fee Reality</h3>
+            <h3 className="row-title">3. How Pricing Works</h3>
             <span
               className={`fee-pill ${
                 fee_model === 'Fixed Upfront Rate' ? 'fixed' : 'ratecard'
               }`}
             >
-              {fee_model}
+              {friendlyFeeLabel}
             </span>
             <p className="row-text" style={{ fontSize: 12.5, color: 'var(--uc-text-muted)' }}>
               {fee_detail}
@@ -146,20 +163,20 @@ export const RealityCard: React.FC<RealityCardProps> = ({
           </div>
         </div>
 
-        {/* Row 4: Time & Visit Reality */}
+        {/* 4. Time & Visits */}
         <div className="reality-row">
           <div className="row-icon">
             <Clock size={15} />
           </div>
           <div className="row-body">
-            <h3 className="row-title">4. Time &amp; Visit Reality</h3>
+            <h3 className="row-title">4. Time &amp; Visits Needed</h3>
             <p className="row-text">
-              <strong>Est. Duration:</strong> {estimated_duration}
+              <strong>Takes about:</strong> {estimated_duration}
             </p>
             {split_alert.required && (
               <div className="split-alert-box">
                 <strong style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                  <AlertTriangle size={13} /> Split-Category Visit Order
+                  <AlertTriangle size={13} /> Which Visit to Book First
                 </strong>
                 <span>{split_alert.order_instruction}</span>
               </div>
@@ -167,29 +184,36 @@ export const RealityCard: React.FC<RealityCardProps> = ({
           </div>
         </div>
 
-        {/* Row 5: Trust & Next-Need Pairing */}
+        {/* 5. Safety & Often Booked Next */}
         <div className="reality-row">
-          <div className="row-icon">
+          <div className="row-icon" style={{ background: 'var(--uc-green-soft)', color: 'var(--uc-green)' }}>
             <ShieldCheck size={15} />
           </div>
           <div className="row-body">
-            <h3 className="row-title">5. Trust &amp; Next-Need Pairing</h3>
+            <h3 className="row-title">5. Safety &amp; Often Booked Next</h3>
             <p className="row-text" style={{ fontSize: 12.5 }}>
               {trust_note}
             </p>
             {paired_services.length > 0 && (
-              <div className="paired-links">
-                {paired_services.map((ps) => (
-                  <button
-                    key={ps.service_id}
-                    type="button"
-                    className="paired-chip"
-                    onClick={() => onPreviewService(ps.service_id)}
-                  >
-                    <span>{ps.category}</span>
-                    <span className="paired-preview-link">Preview Scope</span>
-                  </button>
-                ))}
+              <div style={{ marginTop: 7 }}>
+                <div style={{ fontSize: 11.5, color: 'var(--uc-text-subtle)', marginBottom: 4 }}>
+                  People also check:
+                </div>
+                <div className="paired-links" style={{ marginTop: 0 }}>
+                  {paired_services.map((ps) => (
+                    <button
+                      key={ps.service_id}
+                      type="button"
+                      className="paired-chip"
+                      onClick={() => onPreviewService(ps.service_id)}
+                    >
+                      <span>{ps.category}</span>
+                      <span className="paired-preview-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+                        View <ArrowRight size={11} />
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
